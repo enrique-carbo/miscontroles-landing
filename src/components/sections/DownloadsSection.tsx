@@ -1,0 +1,147 @@
+import { useState } from 'react';
+import { ArrowUpRight, ChevronDown, Download } from 'lucide-react';
+import {
+  DEV_COMMANDS,
+  RELEASE_ASSETS,
+  RELEASE_INFO,
+  RELEASES_URL,
+} from '../../data/projectData';
+import { useI18n } from '../../i18n/I18nContext';
+import { CodeBlock } from '../ui/CodeBlock';
+import { Container } from '../ui/Container';
+import { SectionHeading } from '../ui/SectionHeading';
+
+export function DownloadsSection() {
+  const { lang, t } = useI18n();
+  const [showDev, setShowDev] = useState(false);
+
+  const releaseDateObj = new Date(`${RELEASE_INFO.date}T00:00:00Z`);
+  const releaseDate = new Intl.DateTimeFormat(lang === 'es' ? 'es-AR' : 'en-US', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+    .format(releaseDateObj)
+    .replace(/ de /g, ' ');
+
+  const fillVersion = (value: string) => value.replace('{version}', RELEASE_INFO.tag);
+
+  return (
+    <section
+      id="descargas"
+      className="border-t border-mc-border bg-mc-surface py-16 sm:py-24"
+    >
+      <Container>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            index={t.downloads.index}
+            title={fillVersion(t.downloads.title)}
+            description={t.downloads.description}
+          />
+          <a
+            href={RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-mc-primary whitespace-nowrap shrink-0 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
+          >
+            <span>{t.downloads.allReleases}</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {RELEASE_ASSETS.map((asset, index) => {
+            const localized = t.downloads.assets[index];
+            return (
+              <div
+                key={asset.fileName}
+                className="flex flex-col justify-between rounded-xl border border-mc-border bg-mc-bg p-5"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-sm font-semibold text-mc-text">
+                      {localized?.platform ?? asset.platform}
+                    </h3>
+                    <span className="font-mono text-xs text-mc-muted tabular-nums">
+                      {asset.size}
+                    </span>
+                  </div>
+                  <p className="mt-2 break-all font-mono text-xs text-mc-primary">
+                    {asset.fileName}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-mc-muted">
+                    {localized?.requirements ?? asset.requirements}
+                  </p>
+                </div>
+                <a
+                  href={asset.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.downloads.downloadBtn}: ${localized?.platform ?? asset.platform}`}
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-mc-border bg-mc-surface px-4 py-2 text-xs font-medium text-mc-text transition-colors hover:border-mc-primary hover:text-mc-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t.downloads.downloadBtn}</span>
+                </a>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-mc-border bg-mc-bg p-6 sm:p-7">
+          <div className="grid gap-6 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <h3 className="font-display text-base font-semibold text-mc-text">
+                {fillVersion(t.downloads.highlightsTitle)}
+              </h3>
+              <p className="mt-1 text-xs text-mc-muted">
+                {t.downloads.publishedPrefix} {releaseDate}
+              </p>
+              <p className="mt-4 text-xs leading-relaxed text-mc-muted">
+                {t.downloads.alphaNotice}
+              </p>
+            </div>
+            <ul className="space-y-2 text-sm text-mc-text/90 md:col-span-7 md:border-l md:border-mc-border md:pl-8">
+              {t.downloads.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-6 overflow-hidden rounded-xl border border-mc-border bg-mc-bg">
+          <button
+            id="developer-toggle"
+            type="button"
+            aria-expanded={showDev}
+            aria-controls="developer-panel"
+            onClick={() => setShowDev((open) => !open)}
+            className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left text-xs font-medium text-mc-muted transition-colors hover:text-mc-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-mc-primary/60 cursor-pointer"
+          >
+            <span>{t.downloads.devToggle}</span>
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
+                showDev ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+          <div
+            id="developer-panel"
+            role="region"
+            aria-labelledby="developer-toggle"
+            hidden={!showDev}
+            className={`${showDev ? 'grid' : 'hidden'} gap-4 border-t border-mc-border bg-mc-surface p-5 md:grid-cols-2`}
+          >
+            <CodeBlock title={t.downloads.devCompileTitle} code={DEV_COMMANDS} />
+            <CodeBlock
+              title={t.downloads.devVerifyTitle}
+              code="sha256sum -c SHA256SUMS.txt"
+            />
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

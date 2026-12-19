@@ -1,0 +1,90 @@
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { useI18n } from '../../i18n/I18nContext';
+import { Container } from '../ui/Container';
+import { SectionHeading } from '../ui/SectionHeading';
+
+export function FaqSection() {
+  const { t } = useI18n();
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <section id="preguntas" className="border-t border-mc-border py-16 sm:py-24">
+      <Container>
+        <SectionHeading
+          index={t.faq.index}
+          title={t.faq.title}
+          description={t.faq.description}
+        />
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {t.faq.steps.map((step) => (
+            <div
+              key={step.number}
+              className="rounded-xl border border-mc-border bg-mc-surface p-6"
+            >
+              <span className="font-mono text-xs font-medium text-mc-primary tabular-nums">
+                {t.faq.stepPrefix} {step.number}
+              </span>
+              <h3 className="mt-2 font-display text-base font-semibold text-mc-text">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-mc-muted">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h3 className="font-display text-2xl font-semibold tracking-tight text-mc-text">
+              {t.faq.faqTitle}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-mc-muted">
+              {t.faq.faqDescription}
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-mc-border overflow-hidden rounded-2xl border border-mc-border bg-mc-surface">
+              {t.faq.items.map((item, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <div key={item.question}>
+                    <button
+                      id={`faq-question-${idx}`}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${idx}`}
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-mc-text transition-colors hover:bg-mc-surface-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-mc-primary/60 cursor-pointer"
+                    >
+                      <span>{item.question}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-mc-muted shrink-0 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <div
+                      id={`faq-answer-${idx}`}
+                      role="region"
+                      aria-labelledby={`faq-question-${idx}`}
+                      hidden={!isOpen}
+                      className="border-t border-mc-border bg-mc-bg/60 px-5 py-4"
+                    >
+                      <p className="max-w-2xl text-sm leading-relaxed text-mc-muted">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

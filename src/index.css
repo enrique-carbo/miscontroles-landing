@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-mc-bg: var(--mc-bg);
+  --color-mc-surface: var(--mc-surface);
+  --color-mc-surface-muted: var(--mc-surface-muted);
+  --color-mc-text: var(--mc-text);
+  --color-mc-muted: var(--mc-muted);
+  --color-mc-border: var(--mc-border);
+  --color-mc-primary: var(--mc-primary);
+  --color-mc-primary-hover: var(--mc-primary-hover);
+  --color-mc-primary-fg: var(--mc-primary-fg);
+}
+
+:root {
+  color-scheme: light;
+  --mc-bg: #f8fafc;
+  --mc-surface: #ffffff;
+  --mc-surface-muted: #f1f5f9;
+  --mc-text: #0f172a;
+  --mc-muted: #475569;
+  --mc-border: #e2e8f0;
+  --mc-primary: #0f766e;
+  --mc-primary-hover: #115e59;
+  --mc-primary-fg: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --mc-bg: #0b1120;
+  --mc-surface: #111827;
+  --mc-surface-muted: #172033;
+  --mc-text: #f1f5f9;
+  --mc-muted: #94a3b8;
+  --mc-border: #1e293b;
+  --mc-primary: #14b8a6;
+  --mc-primary-hover: #2dd4bf;
+  --mc-primary-fg: #042f2e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--mc-bg);
+    color: var(--mc-text);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body,
+  .dark p,
+  .dark li {
+    letter-spacing: 0.005em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

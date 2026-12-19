@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120" />
+    <title>MisControles — Historia clínica personal local-first</title>
+    <meta
+      name="description"
+      content="Historia clínica personal y gestor de medicación crónica para pacientes y cuidadores. Local-first, cifrado en reposo con SQLCipher y exportable en PDF y Markdown para tu médico."
+    />
+    <meta property="og:title" content="MisControles — Historia clínica personal local-first" />
+    <meta
+      property="og:description"
+      content="Historia clínica personal y gestor de medicación crónica para pacientes y cuidadores. Local-first, cifrado en reposo y código abierto bajo licencia AGPL-3.0-or-later."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MisControles" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <!-- Reemplazar por URL absoluta cuando esté definido el dominio de producción -->
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Tablet sobre una mesa con la agenda diaria de medicación y controles de MisControles"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MisControles — Historia clínica personal local-first" />
+    <meta
+      name="twitter:description"
+      content="Historia clínica personal y gestor de medicación crónica para pacientes y cuidadores. Local-first, cifrado en reposo y código abierto bajo licencia AGPL-3.0-or-later."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('miscontroles.theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-mc-bg text-mc-text antialiased selection:bg-mc-primary/20 selection:text-mc-text">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
