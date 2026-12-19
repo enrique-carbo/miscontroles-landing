@@ -85,6 +85,34 @@ export const RELEASE_ASSETS: ReleaseAsset[] = [
   },
 ];
 
+export interface ReleaseChecksum {
+  fileName: string;
+  sha256: string;
+}
+
+export const RELEASE_CHECKSUMS: ReleaseChecksum[] = [
+  {
+    fileName: `MisControles_${RELEASE_VERSION}_amd64.AppImage`,
+    sha256: 'de62358db78a3b5b9119014f7661a23847b2108f29b4179e90715f2a17892dd0',
+  },
+  {
+    fileName: `MisControles_${RELEASE_VERSION}_amd64.deb`,
+    sha256: 'dc960cc9b3d69c670294677409c1716419b4fcf07bc3be1302a8340032afbdd4',
+  },
+  {
+    fileName: `MisControles_${RELEASE_VERSION}_x64-setup.exe`,
+    sha256: '632b7e8645188710569a9b3ad50f06d01d007b55158e3eca3075bfe8e6cf6b03',
+  },
+  {
+    fileName: `MisControles_${RELEASE_VERSION}_x64_en-US.msi`,
+    sha256: 'ac05e9bedee5448fe4a723b07218812fc0198a83bce76bfec82828d7d0c0f5ac',
+  },
+  {
+    fileName: 'app-arm64-release.apk',
+    sha256: '22584b7b3f205b421675d2c5fce4a683db87ccf9e4b1a6c02803398e4d07d1dc',
+  },
+];
+
 export const DEV_COMMANDS = `pnpm install
 pnpm test
 pnpm build

@@ -142,6 +142,7 @@ export interface Translations {
     description: string;
     allReleases: string;
     downloadBtn: string;
+    checksumsToggle: string;
     highlightsTitle: string;
     publishedPrefix: string;
     alphaNotice: string;
@@ -500,6 +501,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Instaladores gratuitos para teléfonos y tablets Android, y computadoras Windows o Linux.',
       allReleases: 'Ver todas las descargas',
       downloadBtn: 'Descargar',
+      checksumsToggle: 'Ver huellas SHA-256',
       highlightsTitle: 'Qué trae esta versión ({version})',
       publishedPrefix: 'Publicada el',
       alphaNotice:
@@ -886,6 +888,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Free installers for Android phones and tablets, plus Windows and Linux desktops.',
       allReleases: 'View all downloads',
       downloadBtn: 'Download',
+      checksumsToggle: 'View SHA-256 hashes',
       highlightsTitle: 'What’s in this release ({version})',
       publishedPrefix: 'Published on',
       alphaNotice:

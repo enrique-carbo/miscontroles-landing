@@ -9,38 +9,25 @@ import {
 } from '../../data/projectData';
 import { useI18n } from '../../i18n/I18nContext';
 import { Container } from '../ui/Container';
-import { LanguageToggle } from '../ui/LanguageToggle';
 import { SafeImage } from '../ui/SafeImage';
-import { ThemeToggle, type ThemeMode } from '../ui/ThemeToggle';
 
-interface HeroSectionProps {
-  theme: ThemeMode;
-  onThemeChange: (next: ThemeMode) => void;
-}
-
-export function HeroSection({ theme, onThemeChange }: HeroSectionProps) {
+export function HeroSection() {
   const { t } = useI18n();
 
   return (
     <section id="inicio" className="py-12 sm:py-16 lg:py-20">
       <Container>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-mc-border pb-4">
-          <p className="text-xs font-medium text-mc-muted sm:text-[13px]">
-            <span>{t.hero.eyebrow1}</span>
-            <span className="mx-2 text-mc-border" aria-hidden="true">
-              ·
-            </span>
-            <span>{t.hero.eyebrow2}</span>
-            <span className="mx-2 text-mc-border" aria-hidden="true">
-              ·
-            </span>
-            <span>{RELEASE_INFO.tag}</span>
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <LanguageToggle />
-            <ThemeToggle theme={theme} onChange={onThemeChange} />
-          </div>
-        </div>
+        <p className="mb-8 border-b border-mc-border pb-4 text-xs font-medium text-mc-muted sm:text-[13px]">
+          <span>{t.hero.eyebrow1}</span>
+          <span className="mx-2 text-mc-border" aria-hidden="true">
+            ·
+          </span>
+          <span>{t.hero.eyebrow2}</span>
+          <span className="mx-2 text-mc-border" aria-hidden="true">
+            ·
+          </span>
+          <span>{RELEASE_INFO.tag}</span>
+        </p>
 
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">

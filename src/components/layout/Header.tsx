@@ -7,6 +7,9 @@ import { Container } from '../ui/Container';
 import { LanguageToggle } from '../ui/LanguageToggle';
 import { ThemeToggle, type ThemeMode } from '../ui/ThemeToggle';
 
+const NAV_IDS = ['para-quien', 'funciones', 'privacidad', 'preguntas', 'descargas'] as const;
+const OBSERVED_IDS = ['inicio', ...NAV_IDS];
+
 interface HeaderProps {
   theme: ThemeMode;
   onThemeChange: (next: ThemeMode) => void;
@@ -15,6 +18,7 @@ interface HeaderProps {
 export function Header({ theme, onThemeChange }: HeaderProps) {
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -28,6 +32,29 @@ export function Header({ theme, onThemeChange }: HeaderProps) {
   ];
 
   const ctaFullLabel = t.nav.ctaFull.replace('{version}', RELEASE_INFO.tag);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const sections = OBSERVED_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -74,7 +101,7 @@ export function Header({ theme, onThemeChange }: HeaderProps) {
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-mc-border/80 bg-mc-bg/90 backdrop-blur-md"
     >
-      <Container className="flex h-16 items-center justify-between gap-8">
+      <Container className="flex h-16 items-center justify-between gap-6">
         <a
           href="#inicio"
           className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-mc-text whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60 rounded-md"
@@ -85,20 +112,32 @@ export function Header({ theme, onThemeChange }: HeaderProps) {
 
         <nav
           aria-label={t.nav.label}
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-mc-muted"
+          className="hidden xl:flex items-center gap-6 text-sm font-medium"
         >
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-mc-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60 rounded-sm"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeSection === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60 rounded-sm ${
+                  isActive
+                    ? 'text-mc-text underline decoration-mc-primary decoration-2 underline-offset-8'
+                    : 'text-mc-muted hover:text-mc-text'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="hidden xl:flex items-center gap-2">
+            <LanguageToggle />
+            <ThemeToggle theme={theme} onChange={onThemeChange} />
+          </div>
           <a
             href="#descargas"
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-mc-primary px-4 py-2 text-xs font-semibold text-mc-primary-fg whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-mc-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
@@ -112,7 +151,7 @@ export function Header({ theme, onThemeChange }: HeaderProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-mc-border text-mc-text lg:hidden transition-colors hover:bg-mc-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60 cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-mc-border text-mc-text xl:hidden transition-colors hover:bg-mc-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60 cursor-pointer"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -123,19 +162,27 @@ export function Header({ theme, onThemeChange }: HeaderProps) {
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
-          className="border-t border-mc-border bg-mc-surface lg:hidden"
+          className="border-t border-mc-border bg-mc-surface xl:hidden"
         >
           <Container className="flex flex-col gap-1 py-4">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium text-mc-text transition-colors hover:bg-mc-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`rounded-lg px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60 ${
+                    isActive
+                      ? 'bg-mc-surface-muted text-mc-text'
+                      : 'text-mc-text hover:bg-mc-surface-muted'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <div className="mt-3 flex items-center justify-between border-t border-mc-border pt-4">
               <span className="text-xs font-medium text-mc-muted">{t.controls.language}</span>
               <LanguageToggle />

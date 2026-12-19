@@ -1,15 +1,32 @@
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown, Download } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Download,
+  FileCheck2,
+  Monitor,
+  Package,
+  Smartphone,
+} from 'lucide-react';
 import {
   DEV_COMMANDS,
   RELEASE_ASSETS,
+  RELEASE_CHECKSUMS,
   RELEASE_INFO,
   RELEASES_URL,
+  type ReleaseAsset,
 } from '../../data/projectData';
 import { useI18n } from '../../i18n/I18nContext';
 import { CodeBlock } from '../ui/CodeBlock';
 import { Container } from '../ui/Container';
 import { SectionHeading } from '../ui/SectionHeading';
+
+function getAssetIcon(asset: ReleaseAsset) {
+  if (asset.fileName === 'SHA256SUMS.txt') return FileCheck2;
+  if (asset.platform.startsWith('Android')) return Smartphone;
+  if (asset.platform.startsWith('Windows')) return Monitor;
+  return Package;
+}
 
 export function DownloadsSection() {
   const { lang, t } = useI18n();
@@ -53,17 +70,20 @@ export function DownloadsSection() {
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {RELEASE_ASSETS.map((asset, index) => {
             const localized = t.downloads.assets[index];
+            const Icon = getAssetIcon(asset);
+            const isChecksum = asset.fileName === 'SHA256SUMS.txt';
             return (
               <div
                 key={asset.fileName}
                 className="flex flex-col justify-between rounded-xl border border-mc-border bg-mc-bg p-5"
               >
                 <div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-sm font-semibold text-mc-text">
-                      {localized?.platform ?? asset.platform}
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="flex items-center gap-2 font-display text-sm font-semibold text-mc-text">
+                      <Icon className="h-4 w-4 shrink-0 text-mc-muted" aria-hidden="true" />
+                      <span>{localized?.platform ?? asset.platform}</span>
                     </h3>
-                    <span className="font-mono text-xs text-mc-muted tabular-nums">
+                    <span className="shrink-0 font-mono text-xs text-mc-muted tabular-nums">
                       {asset.size}
                     </span>
                   </div>
@@ -73,6 +93,21 @@ export function DownloadsSection() {
                   <p className="mt-2 text-xs leading-relaxed text-mc-muted">
                     {localized?.requirements ?? asset.requirements}
                   </p>
+                  {isChecksum && (
+                    <details className="mt-3 rounded-lg border border-mc-border bg-mc-surface p-3">
+                      <summary className="cursor-pointer rounded-sm text-xs font-medium text-mc-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60">
+                        {t.downloads.checksumsToggle}
+                      </summary>
+                      <ul className="mt-2.5 space-y-2">
+                        {RELEASE_CHECKSUMS.map((item) => (
+                          <li key={item.fileName} className="font-mono text-[11px] leading-4">
+                            <span className="block break-all text-mc-text">{item.fileName}</span>
+                            <span className="block break-all text-mc-muted">{item.sha256}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </div>
                 <a
                   href={asset.url}

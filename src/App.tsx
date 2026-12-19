@@ -45,14 +45,14 @@ function PageContent() {
       </a>
       <Header theme={theme} onThemeChange={setTheme} />
       <main id="contenido" tabIndex={-1} className="scroll-mt-16 focus:outline-none">
-        <HeroSection theme={theme} onThemeChange={setTheme} />
+        <HeroSection />
         <ProblemSolutionSection />
         <FeaturesBentoSection />
         <SecuritySection />
         <FaqSection />
         <DownloadsSection />
       </main>
-      <Footer theme={theme} onThemeChange={setTheme} />
+      <Footer />
     </div>
   );
 }

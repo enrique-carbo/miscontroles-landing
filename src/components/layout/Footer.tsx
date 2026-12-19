@@ -8,15 +8,8 @@ import {
 import { useI18n } from '../../i18n/I18nContext';
 import { BrandLogo } from '../ui/BrandLogo';
 import { Container } from '../ui/Container';
-import { LanguageToggle } from '../ui/LanguageToggle';
-import { ThemeToggle, type ThemeMode } from '../ui/ThemeToggle';
 
-interface FooterProps {
-  theme: ThemeMode;
-  onThemeChange: (next: ThemeMode) => void;
-}
-
-export function Footer({ theme, onThemeChange }: FooterProps) {
+export function Footer() {
   const { t } = useI18n();
 
   const navItems = [
@@ -42,10 +35,6 @@ export function Footer({ theme, onThemeChange }: FooterProps) {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mc-muted">
               {t.footer.description}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <LanguageToggle />
-              <ThemeToggle theme={theme} onChange={onThemeChange} />
-            </div>
           </div>
 
           <div className="md:col-span-3">
