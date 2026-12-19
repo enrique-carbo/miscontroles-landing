@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { VAULT_IMAGE } from '../../data/projectData';
+import {
+  VAULT_IMAGE,
+  VAULT_IMAGE_HEIGHT,
+  VAULT_IMAGE_SRCSET,
+  VAULT_IMAGE_WIDTH,
+} from '../../data/projectData';
 import { useI18n } from '../../i18n/I18nContext';
 import { Container } from '../ui/Container';
 import { SafeImage } from '../ui/SafeImage';
@@ -42,10 +47,15 @@ export function SecuritySection() {
             <div className="h-full overflow-hidden rounded-2xl border border-mc-border bg-mc-bg p-2">
               <SafeImage
                 src={VAULT_IMAGE}
+                srcSet={VAULT_IMAGE_SRCSET}
+                sizes="(min-width: 1024px) 544px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 56px)"
+                width={VAULT_IMAGE_WIDTH}
+                height={VAULT_IMAGE_HEIGHT}
                 alt={t.privacy.imageAlt}
                 aspectClass="aspect-[4/3]"
                 className="h-full min-h-[260px] rounded-xl lg:min-h-[420px]"
                 fallbackLabel={t.privacy.imageFallback}
+                loading="lazy"
               />
             </div>
           </div>

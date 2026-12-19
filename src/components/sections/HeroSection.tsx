@@ -1,5 +1,12 @@
 import { ArrowDownToLine, ArrowUpRight } from 'lucide-react';
-import { HERO_IMAGE, RELEASE_INFO, REPO_URL } from '../../data/projectData';
+import {
+  HERO_IMAGE,
+  HERO_IMAGE_HEIGHT,
+  HERO_IMAGE_SRCSET,
+  HERO_IMAGE_WIDTH,
+  RELEASE_INFO,
+  REPO_URL,
+} from '../../data/projectData';
 import { useI18n } from '../../i18n/I18nContext';
 import { Container } from '../ui/Container';
 import { LanguageToggle } from '../ui/LanguageToggle';
@@ -80,10 +87,16 @@ export function HeroSection({ theme, onThemeChange }: HeroSectionProps) {
             <div className="h-full overflow-hidden rounded-2xl border border-mc-border bg-mc-surface p-2">
               <SafeImage
                 src={HERO_IMAGE}
+                srcSet={HERO_IMAGE_SRCSET}
+                sizes="(min-width: 1024px) 544px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 56px)"
+                width={HERO_IMAGE_WIDTH}
+                height={HERO_IMAGE_HEIGHT}
                 alt={t.hero.imageAlt}
                 aspectClass="aspect-video"
                 className="h-full min-h-[260px] rounded-xl lg:min-h-[380px]"
                 fallbackLabel={t.hero.imageFallback}
+                loading="eager"
+                fetchPriority="high"
               />
             </div>
           </div>

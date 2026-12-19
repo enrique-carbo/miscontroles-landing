@@ -5,8 +5,24 @@ export const RELEASES_URL = `${REPO_URL}/releases/tag/${RELEASE_TAG}`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
-export const HERO_IMAGE = '/src/assets/images/hero_caregiver_tablet_1797702125049.jpg';
-export const VAULT_IMAGE = '/src/assets/images/feature_encrypted_vault_1797702127088.jpg';
+const imageSrcSet = (basePath: string, widths: number[]) =>
+  widths.map((width) => `${basePath}-${width}.webp ${width}w`).join(', ');
+
+export const HERO_IMAGE = '/src/assets/images/hero-caregiver-tablet-960.webp';
+export const HERO_IMAGE_SRCSET = imageSrcSet(
+  '/src/assets/images/hero-caregiver-tablet',
+  [640, 960, 1376],
+);
+export const HERO_IMAGE_WIDTH = 1376;
+export const HERO_IMAGE_HEIGHT = 768;
+
+export const VAULT_IMAGE = '/src/assets/images/feature-encrypted-vault-960.webp';
+export const VAULT_IMAGE_SRCSET = imageSrcSet(
+  '/src/assets/images/feature-encrypted-vault',
+  [640, 960, 1200],
+);
+export const VAULT_IMAGE_WIDTH = 1200;
+export const VAULT_IMAGE_HEIGHT = 896;
 
 export interface ReleaseAsset {
   platform: string;
