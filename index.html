@@ -18,10 +18,11 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MisControles" />
+    <meta property="og:url" content="https://www.miscontroles.com.ar/" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
-    <!-- Reemplazar por URL absoluta cuando esté definido el dominio de producción -->
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image" content="https://www.miscontroles.com.ar/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -34,7 +35,53 @@
       name="twitter:description"
       content="Historia clínica personal y gestor de medicación crónica para pacientes y cuidadores. Local-first, cifrado en reposo y código abierto bajo licencia AGPL-3.0-or-later."
     />
-    <meta name="twitter:image" content="/og-image.jpg" />
+    <meta name="twitter:image" content="https://www.miscontroles.com.ar/og-image.jpg" />
+    <link rel="canonical" href="https://www.miscontroles.com.ar/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.miscontroles.com.ar/#website",
+            "url": "https://www.miscontroles.com.ar/",
+            "name": "MisControles",
+            "description": "Historia clínica personal y gestor de medicación crónica para pacientes y cuidadores. Local-first, cifrado en reposo con SQLCipher y exportable en PDF y Markdown para tu médico.",
+            "inLanguage": ["es", "en"],
+            "publisher": { "@id": "https://www.miscontroles.com.ar/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.miscontroles.com.ar/#organization",
+            "name": "MisControles",
+            "url": "https://www.miscontroles.com.ar/",
+            "sameAs": ["https://github.com/enrique-carbo/mis-controles"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.miscontroles.com.ar/#software",
+            "name": "MisControles",
+            "url": "https://www.miscontroles.com.ar/",
+            "description": "Historia clínica personal y gestor de medicación crónica local-first, cifrado en reposo con SQLCipher, con informes exportables en PDF y Markdown para compartir con el médico.",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Android, Windows, Linux",
+            "softwareVersion": "0.1.0-alpha.2",
+            "isAccessibleForFree": true,
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "image": "https://www.miscontroles.com.ar/og-image.jpg",
+            "inLanguage": ["es", "en"],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "ARS"
+            },
+            "downloadUrl": "https://github.com/enrique-carbo/mis-controles/releases/tag/v0.1.0-alpha.2",
+            "sameAs": ["https://github.com/enrique-carbo/mis-controles"],
+            "publisher": { "@id": "https://www.miscontroles.com.ar/#organization" }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
