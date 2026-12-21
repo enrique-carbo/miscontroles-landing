@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
+  BookOpen,
   ChevronDown,
   Download,
   FileCheck2,
@@ -9,11 +10,12 @@ import {
   Smartphone,
 } from 'lucide-react';
 import {
+  ALL_RELEASES_URL,
   DEV_COMMANDS,
+  GUIDE_URL,
   RELEASE_ASSETS,
   RELEASE_CHECKSUMS,
   RELEASE_INFO,
-  RELEASES_URL,
   type ReleaseAsset,
 } from '../../data/projectData';
 import { useI18n } from '../../i18n/I18nContext';
@@ -56,15 +58,26 @@ export function DownloadsSection() {
             title={fillVersion(t.downloads.title)}
             description={t.downloads.description}
           />
-          <a
-            href={RELEASES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-mc-primary whitespace-nowrap shrink-0 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
-          >
-            <span>{t.downloads.allReleases}</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href={GUIDE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-mc-primary whitespace-nowrap shrink-0 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              <span>{t.footer.linkGuide}</span>
+            </a>
+            <a
+              href={ALL_RELEASES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-mc-primary whitespace-nowrap shrink-0 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
+            >
+              <span>{t.downloads.allReleases}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -134,7 +147,7 @@ export function DownloadsSection() {
                 {t.downloads.publishedPrefix} {releaseDate}
               </p>
               <p className="mt-4 text-xs leading-relaxed text-mc-muted">
-                {t.downloads.alphaNotice}
+                {fillVersion(t.downloads.releaseNotice)}
               </p>
             </div>
             <ul className="space-y-2 text-sm text-mc-text/90 md:col-span-7 md:border-l md:border-mc-border md:pl-8">

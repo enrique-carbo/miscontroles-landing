@@ -134,6 +134,9 @@ export interface Translations {
     steps: { number: string; title: string; description: string }[];
     faqTitle: string;
     faqDescription: string;
+    guideTitle: string;
+    guideDescription: string;
+    guideLink: string;
     items: { question: string; answer: string }[];
   };
   downloads: {
@@ -145,7 +148,7 @@ export interface Translations {
     checksumsToggle: string;
     highlightsTitle: string;
     publishedPrefix: string;
-    alphaNotice: string;
+    releaseNotice: string;
     highlights: string[];
     devToggle: string;
     devCompileTitle: string;
@@ -159,6 +162,7 @@ export interface Translations {
     description: string;
     colSections: string;
     colLinks: string;
+    linkGuide: string;
     linkDownload: string;
     linkIssues: string;
     linkRepo: string;
@@ -191,7 +195,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       privacy: 'Privacidad',
       faq: 'Preguntas',
       download: 'Descargar',
-      ctaShort: 'Descargar Alpha',
+      ctaShort: 'Descargar',
       ctaFull: 'Descargar {version}',
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
@@ -456,6 +460,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       faqTitle: 'Preguntas frecuentes',
       faqDescription:
         'Respuestas claras para quienes están por empezar a usar MisControles en casa o con un familiar.',
+      guideTitle: 'Guía de usuario completa',
+      guideDescription:
+        'Instalación, creación del vault, roles de cuidadores, registro diario, informes y respaldo explicados paso a paso.',
+      guideLink: 'Leer la guía de usuario',
       items: [
         {
           question: '¿Necesito internet o crear una cuenta para usar MisControles?',
@@ -504,14 +512,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       checksumsToggle: 'Ver huellas SHA-256',
       highlightsTitle: 'Qué trae esta versión ({version})',
       publishedPrefix: 'Publicada el',
-      alphaNotice:
-        'Versión de prueba anticipada: recomendamos hacer una copia de respaldo (.zip) de forma periódica y probarla primero con datos de ejemplo antes de usarla como único registro.',
+      releaseNotice:
+        '{version} es la primera versión estable. No la uses como única copia de tus datos clínicos: hacé backups cifrados (.zip) periódicos y guardá tu frase de recuperación en un lugar seguro. La sincronización automática y el modo institución aún no están disponibles.',
       highlights: [
-        'Registro rápido de ánimo una vez por día desde la pantalla de inicio',
-        'Nueva pantalla de Notas clínicas para llevar observaciones al médico',
-        'Tema claro y oscuro seleccionable en cualquier momento',
-        'Navegación más cómoda en teléfonos con barra inferior y menú lateral',
-        'Mejoras visuales en el calendario e historial de tomas',
+        'Vault local cifrado con PIN por miembro (Argon2id), frase de recuperación BIP-39 y biometría opcional',
+        'Roles Admin, Editor y Lector con autoría por miembro, relevo de cuidadores y backups .zip compatibles',
+        'Medicación crónica con pautas flexibles, estados de dosis e historial de adherencia día por día',
+        'Mediciones configurables: signos vitales, antropometría con IMC e ICA, glucemia, dolor y ánimo',
+        'Informes PDF y Markdown con gráficos de tendencia en español o inglés, e interfaz ES/EN con tema claro u oscuro',
       ],
       devToggle: '¿Sos desarrollador y querés compilarla desde el código fuente?',
       devCompileTitle: 'Compilar y ejecutar',
@@ -548,6 +556,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Hecha para acompañar el seguimiento clínico personal y el cuidado familiar con claridad, privacidad y sin depender de la nube.',
       colSections: 'En esta página',
       colLinks: 'Enlaces del proyecto',
+      linkGuide: 'Guía de usuario',
       linkDownload: 'Descargar última versión',
       linkIssues: 'Enviar comentarios o reportar un problema',
       linkRepo: 'Código fuente en GitHub',
@@ -578,7 +587,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       privacy: 'Privacy',
       faq: 'FAQ',
       download: 'Download',
-      ctaShort: 'Download Alpha',
+      ctaShort: 'Download',
       ctaFull: 'Download {version}',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
@@ -843,6 +852,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       faqTitle: 'Frequently asked questions',
       faqDescription:
         'Straightforward answers for anyone starting with MisControles at home or with family.',
+      guideTitle: 'Complete user guide',
+      guideDescription:
+        'Installation, vault setup, caregiver roles, daily logging, reports, and backups explained step by step.',
+      guideLink: 'Read the user guide',
       items: [
         {
           question: 'Do I need internet access or an account to use MisControles?',
@@ -891,14 +904,14 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       checksumsToggle: 'View SHA-256 hashes',
       highlightsTitle: 'What’s in this release ({version})',
       publishedPrefix: 'Published on',
-      alphaNotice:
-        'Early preview release: please make regular encrypted backups (.zip) and test it with sample data before relying on it as your only record.',
+      releaseNotice:
+        '{version} is the first stable release. Do not rely on it as your only copy of clinical data: keep regular encrypted backups (.zip) and store your recovery phrase in a safe place. Automatic sync and institution mode are not available yet.',
       highlights: [
-        'Quick once-a-day mood check-in right on the home screen',
-        'New Clinical Notes screen to capture observations for your doctor',
-        'Light and dark theme switcher available at any time',
-        'Improved mobile navigation with bottom bar and slide-out drawer',
-        'Refined calendar and medication history indicators',
+        'Encrypted local vault with per-member PIN (Argon2id), BIP-39 recovery phrase, and optional biometrics',
+        'Admin, Editor, and Viewer roles with per-member authorship, caregiver handoffs, and compatible .zip backups',
+        'Chronic medication with flexible schedules, dose states, and day-by-day adherence history',
+        'Configurable measurements: vital signs, anthropometry with BMI and WHtR, glucose, pain, and mood',
+        'PDF and Markdown reports with trend charts in Spanish or English, plus ES/EN UI with light or dark theme',
       ],
       devToggle: 'Are you a developer looking to build from source?',
       devCompileTitle: 'Build and run',
@@ -935,6 +948,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         'Built to support personal health tracking and family caregiving with clarity, privacy, and zero cloud lock-in.',
       colSections: 'On this page',
       colLinks: 'Project links',
+      linkGuide: 'User guide',
       linkDownload: 'Download latest release',
       linkIssues: 'Send feedback or report an issue',
       linkRepo: 'Source code on GitHub',

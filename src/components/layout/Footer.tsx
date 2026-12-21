@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import {
+  GUIDE_URL,
   ISSUES_URL,
   LICENSE_URL,
   RELEASES_URL,
@@ -56,6 +57,17 @@ export function Footer() {
           <div className="md:col-span-4">
             <h3 className="text-sm font-semibold text-mc-text">{t.footer.colLinks}</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-mc-muted">
+              <li>
+                <a
+                  href={GUIDE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-mc-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
+                >
+                  <span>{t.footer.linkGuide}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
               <li>
                 <a
                   href={RELEASES_URL}

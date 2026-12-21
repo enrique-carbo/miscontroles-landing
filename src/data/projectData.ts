@@ -1,7 +1,9 @@
 export const REPO_URL = 'https://github.com/enrique-carbo/mis-controles';
-export const RELEASE_VERSION = '0.1.0-alpha.2';
+export const RELEASE_VERSION = '0.1.0';
 export const RELEASE_TAG = `v${RELEASE_VERSION}`;
 export const RELEASES_URL = `${REPO_URL}/releases/tag/${RELEASE_TAG}`;
+export const ALL_RELEASES_URL = `${REPO_URL}/releases`;
+export const GUIDE_URL = `${REPO_URL}/blob/main/docs/GUIAUSUARIO.md`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 
@@ -34,7 +36,7 @@ export interface ReleaseAsset {
 
 export const RELEASE_INFO = {
   tag: RELEASE_TAG,
-  date: '2026-12-19',
+  date: '2026-12-21',
 };
 
 const releaseAssetUrl = (fileName: string) =>
@@ -79,7 +81,7 @@ export const RELEASE_ASSETS: ReleaseAsset[] = [
   {
     platform: 'Verificación de archivo',
     fileName: 'SHA256SUMS.txt',
-    size: '513 B',
+    size: '481 B',
     requirements: 'Huellas SHA-256 para comprobar la descarga.',
     url: releaseAssetUrl('SHA256SUMS.txt'),
   },
@@ -93,23 +95,23 @@ export interface ReleaseChecksum {
 export const RELEASE_CHECKSUMS: ReleaseChecksum[] = [
   {
     fileName: `MisControles_${RELEASE_VERSION}_amd64.AppImage`,
-    sha256: 'de62358db78a3b5b9119014f7661a23847b2108f29b4179e90715f2a17892dd0',
+    sha256: '2e5a13b8825aab3ac79b7868c2f9906fed32c2eff0f86c6d9ee99531cd5623f9',
   },
   {
     fileName: `MisControles_${RELEASE_VERSION}_amd64.deb`,
-    sha256: 'dc960cc9b3d69c670294677409c1716419b4fcf07bc3be1302a8340032afbdd4',
+    sha256: '5e11e061a5194d7286ae1065a69f6498ed175b4ab20bf91585886afd490d7099',
   },
   {
     fileName: `MisControles_${RELEASE_VERSION}_x64-setup.exe`,
-    sha256: '632b7e8645188710569a9b3ad50f06d01d007b55158e3eca3075bfe8e6cf6b03',
+    sha256: '44068e90a7601c21797d8b82edc34be4c29ec0fb845168c362d94df39cc62af4',
   },
   {
     fileName: `MisControles_${RELEASE_VERSION}_x64_en-US.msi`,
-    sha256: 'ac05e9bedee5448fe4a723b07218812fc0198a83bce76bfec82828d7d0c0f5ac',
+    sha256: 'aaac55720ce47d8e4b285c10ed100356e794f240f11381dd355d3721b3d7c979',
   },
   {
     fileName: 'app-arm64-release.apk',
-    sha256: '22584b7b3f205b421675d2c5fce4a683db87ccf9e4b1a6c02803398e4d07d1dc',
+    sha256: 'd3c31fdc35124173e9e1f5873992228a4ec303f3c28ade6e7b1d283f34dbf46a',
   },
 ];
 

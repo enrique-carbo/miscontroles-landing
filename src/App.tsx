@@ -39,7 +39,7 @@ function PageContent() {
     <div className="min-h-screen bg-mc-bg text-mc-text transition-colors duration-200">
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-mc-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-mc-primary-fg focus:outline-none focus:ring-2 focus:ring-mc-primary/60 focus:ring-offset-2 focus:ring-offset-mc-bg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-lg focus:bg-mc-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-mc-primary-fg focus:outline-none focus:ring-2 focus:ring-mc-primary/60 focus:ring-offset-2 focus:ring-offset-mc-bg"
       >
         {t.nav.skipToContent}
       </a>

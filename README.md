@@ -2,6 +2,9 @@
 
 Landing page y documentación interactiva de MisControles: historia clínica personal y gestor de medicación crónica local-first, cifrado en reposo y exportable para tu médico.
 
+- Guía de usuario: [docs/GUIAUSUARIO.md](https://github.com/enrique-carbo/mis-controles/blob/main/docs/GUIAUSUARIO.md)
+- Última versión: [v0.1.0](https://github.com/enrique-carbo/mis-controles/releases/tag/v0.1.0)
+
 ## Requisitos
 
 - Node.js
