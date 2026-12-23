@@ -137,6 +137,9 @@ export interface Translations {
     guideTitle: string;
     guideDescription: string;
     guideLink: string;
+    supportTitle: string;
+    supportDescription: string;
+    supportLink: string;
     items: { question: string; answer: string }[];
   };
   downloads: {
@@ -163,6 +166,7 @@ export interface Translations {
     colSections: string;
     colLinks: string;
     linkGuide: string;
+    linkDonate: string;
     linkDownload: string;
     linkIssues: string;
     linkRepo: string;
@@ -464,6 +468,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       guideDescription:
         'Instalación, creación del vault, roles de cuidadores, registro diario, informes y respaldo explicados paso a paso.',
       guideLink: 'Leer la guía de usuario',
+      supportTitle: 'Apoyá MisControles con un cafecito',
+      supportDescription:
+        'MisControles es gratuito y de código abierto bajo licencia AGPL-3.0. Si te resulta útil para cuidar tu salud o la de tu familia, podés colaborar con el desarrollo invitándome un cafecito.',
+      supportLink: 'Invitame un cafecito',
       items: [
         {
           question: '¿Necesito internet o crear una cuenta para usar MisControles?',
@@ -557,6 +565,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       colSections: 'En esta página',
       colLinks: 'Enlaces del proyecto',
       linkGuide: 'Guía de usuario',
+      linkDonate: 'Invitame un cafecito',
       linkDownload: 'Descargar última versión',
       linkIssues: 'Enviar comentarios o reportar un problema',
       linkRepo: 'Código fuente en GitHub',
@@ -856,6 +865,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       guideDescription:
         'Installation, vault setup, caregiver roles, daily logging, reports, and backups explained step by step.',
       guideLink: 'Read the user guide',
+      supportTitle: 'Support MisControles with a coffee',
+      supportDescription:
+        'MisControles is free and open source under the AGPL-3.0 license. If it helps you or your family manage care, you can support development by buying me a coffee.',
+      supportLink: 'Buy me a coffee',
       items: [
         {
           question: 'Do I need internet access or an account to use MisControles?',
@@ -949,6 +962,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       colSections: 'On this page',
       colLinks: 'Project links',
       linkGuide: 'User guide',
+      linkDonate: 'Buy me a coffee',
       linkDownload: 'Download latest release',
       linkIssues: 'Send feedback or report an issue',
       linkRepo: 'Source code on GitHub',

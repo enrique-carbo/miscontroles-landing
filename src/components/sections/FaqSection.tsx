@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react';
-import { GUIDE_URL } from '../../data/projectData';
+import { ArrowUpRight, BookOpen, ChevronDown, Coffee } from 'lucide-react';
+import { DONATE_URL, GUIDE_URL } from '../../data/projectData';
 import { useI18n } from '../../i18n/I18nContext';
 import { Container } from '../ui/Container';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -103,6 +103,35 @@ export function FaqSection() {
           >
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             <span>{t.faq.guideLink}</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-mc-border bg-mc-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span
+              className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mc-primary/10 text-mc-primary"
+              aria-hidden="true"
+            >
+              <Coffee className="h-4 w-4" />
+            </span>
+            <div>
+              <h3 className="font-display text-base font-semibold text-mc-text">
+                {t.faq.supportTitle}
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-mc-muted">
+                {t.faq.supportDescription}
+              </p>
+            </div>
+          </div>
+          <a
+            href={DONATE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-mc-primary bg-mc-surface px-4 py-2.5 text-sm font-semibold text-mc-primary transition-colors hover:bg-mc-primary hover:text-mc-primary-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
+          >
+            <Coffee className="h-4 w-4" aria-hidden="true" />
+            <span>{t.faq.supportLink}</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>

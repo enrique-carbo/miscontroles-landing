@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import {
+  DONATE_URL,
   GUIDE_URL,
   ISSUES_URL,
   LICENSE_URL,
@@ -65,6 +66,17 @@ export function Footer() {
                   className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-mc-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
                 >
                   <span>{t.footer.linkGuide}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={DONATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-mc-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mc-primary/60"
+                >
+                  <span>{t.footer.linkDonate}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>

@@ -4,6 +4,7 @@ export const RELEASE_TAG = `v${RELEASE_VERSION}`;
 export const RELEASES_URL = `${REPO_URL}/releases/tag/${RELEASE_TAG}`;
 export const ALL_RELEASES_URL = `${REPO_URL}/releases`;
 export const GUIDE_URL = `${REPO_URL}/blob/main/docs/GUIAUSUARIO.md`;
+export const DONATE_URL = 'https://cafecito.app/adiseniar';
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 

@@ -4,6 +4,7 @@ Landing page y documentación interactiva de MisControles: historia clínica per
 
 - Guía de usuario: [docs/GUIAUSUARIO.md](https://github.com/enrique-carbo/mis-controles/blob/main/docs/GUIAUSUARIO.md)
 - Última versión: [v0.1.0](https://github.com/enrique-carbo/mis-controles/releases/tag/v0.1.0)
+- Apoyar el proyecto: [Invitame un cafecito](https://cafecito.app/adiseniar)
 
 ## Requisitos
 
