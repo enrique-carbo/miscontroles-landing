@@ -1,5 +1,5 @@
 export const REPO_URL = 'https://github.com/enrique-carbo/mis-controles';
-export const RELEASE_VERSION = '0.1.0';
+export const RELEASE_VERSION = '0.1.1';
 export const RELEASE_TAG = `v${RELEASE_VERSION}`;
 export const RELEASES_URL = `${REPO_URL}/releases/tag/${RELEASE_TAG}`;
 export const ALL_RELEASES_URL = `${REPO_URL}/releases`;
@@ -37,7 +37,7 @@ export interface ReleaseAsset {
 
 export const RELEASE_INFO = {
   tag: RELEASE_TAG,
-  date: '2026-12-21',
+  date: '2026-12-28',
 };
 
 const releaseAssetUrl = (fileName: string) =>
@@ -47,35 +47,35 @@ export const RELEASE_ASSETS: ReleaseAsset[] = [
   {
     platform: 'Android (teléfonos y tablets)',
     fileName: 'app-arm64-release.apk',
-    size: '45.3 MB',
+    size: '47.9 MB',
     requirements: 'Android 9 o superior. Activá la instalación desde fuentes desconocidas.',
     url: releaseAssetUrl('app-arm64-release.apk'),
   },
   {
     platform: 'Windows (.exe)',
     fileName: `MisControles_${RELEASE_VERSION}_x64-setup.exe`,
-    size: '12.8 MB',
+    size: '13.5 MB',
     requirements: 'Instalador simple para Windows 10 y 11.',
     url: releaseAssetUrl(`MisControles_${RELEASE_VERSION}_x64-setup.exe`),
   },
   {
     platform: 'Linux (.deb)',
     fileName: `MisControles_${RELEASE_VERSION}_amd64.deb`,
-    size: '18.7 MB',
+    size: '20.3 MB',
     requirements: 'Para Ubuntu, Debian y derivados (x64).',
     url: releaseAssetUrl(`MisControles_${RELEASE_VERSION}_amd64.deb`),
   },
   {
     platform: 'Linux (.AppImage)',
     fileName: `MisControles_${RELEASE_VERSION}_amd64.AppImage`,
-    size: '96.8 MB',
+    size: '98.3 MB',
     requirements: 'Ejecutable directo para Linux x64 sin instalación.',
     url: releaseAssetUrl(`MisControles_${RELEASE_VERSION}_amd64.AppImage`),
   },
   {
     platform: 'Windows (.msi)',
     fileName: `MisControles_${RELEASE_VERSION}_x64_en-US.msi`,
-    size: '17.5 MB',
+    size: '18.5 MB',
     requirements: 'Paquete instalador alternativo para Windows 10 y 11.',
     url: releaseAssetUrl(`MisControles_${RELEASE_VERSION}_x64_en-US.msi`),
   },
@@ -96,23 +96,23 @@ export interface ReleaseChecksum {
 export const RELEASE_CHECKSUMS: ReleaseChecksum[] = [
   {
     fileName: `MisControles_${RELEASE_VERSION}_amd64.AppImage`,
-    sha256: '2e5a13b8825aab3ac79b7868c2f9906fed32c2eff0f86c6d9ee99531cd5623f9',
+    sha256: '97acd5bc6b6450e36a41d981668fe20d29ad3910c5156fb34a88abb8402ee570',
   },
   {
     fileName: `MisControles_${RELEASE_VERSION}_amd64.deb`,
-    sha256: '5e11e061a5194d7286ae1065a69f6498ed175b4ab20bf91585886afd490d7099',
+    sha256: '81ada6f1ff7b95203c4b4cdeb54e306d64a65bad1c39082424338ef6c4fa6762',
   },
   {
     fileName: `MisControles_${RELEASE_VERSION}_x64-setup.exe`,
-    sha256: '44068e90a7601c21797d8b82edc34be4c29ec0fb845168c362d94df39cc62af4',
+    sha256: '8d91551bf80f72728cbd13d537f35290b522e4e340ab6a547d7af8500e9fda98',
   },
   {
     fileName: `MisControles_${RELEASE_VERSION}_x64_en-US.msi`,
-    sha256: 'aaac55720ce47d8e4b285c10ed100356e794f240f11381dd355d3721b3d7c979',
+    sha256: '84fbd643b6534b783ab0b5bbfcf91e2ce441aaf00925aba3f6e927dcda74db12',
   },
   {
     fileName: 'app-arm64-release.apk',
-    sha256: 'd3c31fdc35124173e9e1f5873992228a4ec303f3c28ade6e7b1d283f34dbf46a',
+    sha256: '350f060429413f5bc78fc49dbd86d9ec81b3a417943790774d0c8c4e95d61cdb',
   },
 ];
 
