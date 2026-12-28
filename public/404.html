@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Página no encontrada — MisControles</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --primary: #0f766e;
+        --primary-hover: #115e59;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --surface: #111827;
+          --text: #f1f5f9;
+          --muted: #94a3b8;
+          --border: #1e293b;
+          --primary: #14b8a6;
+          --primary-hover: #2dd4bf;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 460px;
+        padding: 32px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--surface);
+      }
+      .code {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+      h1 {
+        margin: 8px 0 0;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      p {
+        margin: 12px 0 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      a {
+        display: inline-flex;
+        margin-top: 20px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: var(--primary);
+        color: var(--surface);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:hover {
+        background: var(--primary-hover);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code">404</p>
+      <h1>Página no encontrada</h1>
+      <p>La dirección que buscás no existe o el enlace es antiguo.</p>
+      <p lang="en">Page not found. The address does not exist or the link is outdated.</p>
+      <a href="/">Volver al inicio / Back to home</a>
+    </main>
+  </body>
+</html>
